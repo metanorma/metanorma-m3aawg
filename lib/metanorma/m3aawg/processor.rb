@@ -8,7 +8,7 @@ module Metanorma
       end
 
       def initialize # rubocop:disable Lint/MissingSuper
-        @short = %i[m3d m3aawg]
+        @short = %i[m3aawg]
         @input_format = :asciidoc
         @asciidoctor_backend = :m3aawg
       end

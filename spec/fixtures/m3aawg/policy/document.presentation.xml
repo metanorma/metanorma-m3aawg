@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<m3d-standard xmlns="https://www.metanorma.org/ns/m3d" type="presentation" version="2.1.7">
+<m3aawg-standard xmlns="https://www.metanorma.org/ns/m3aawg" type="presentation" version="2.1.7">
 <bibdata type="standard">
 <title language="en" format="text/plain">M3AAWG Comments on the Initial Report of the Temporary Specification for gTLD Registration Data Phase 2 Expedited Policy Development Process</title>
 <docidentifier type="M3AAWG">:2020</docidentifier><date type="published"><on>2020-03-23</on></date><contributor><role type="author"/><organization>
@@ -165,4 +165,4 @@ requests required during the course of a legitimate investigations.</p>
 <p id="_d62c65de-05a3-8a9a-0674-aba04fabeb4f">Thank you in advance for your consideration of these comments.</p>
 </clause>
 </sections>
-</m3d-standard>
+</m3aawg-standard>

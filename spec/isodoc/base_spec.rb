@@ -8,7 +8,7 @@ RSpec.describe IsoDoc::M3AAWG do
   it "processes default metadata" do
     csdc = IsoDoc::M3AAWG::HtmlConvert.new({})
     docxml, = csdc.convert_init(<<~"INPUT", "test", true)
-      <m3d-standard xmlns="https://open.ribose.com/standards/m3d">
+      <m3aawg-standard xmlns="https://open.ribose.com/standards/m3aawg">
       <bibdata type="something">
         <title language="en" format="plain">Main Title</title>
         <uri>http://www.m3aawg.org/BlocklistHelp</uri>
@@ -50,7 +50,7 @@ RSpec.describe IsoDoc::M3AAWG do
         </ext>
       </bibdata>
       <sections/>
-      </m3d-standard>
+      </m3aawg-standard>
     INPUT
     expect(htmlencode(metadata_str(csdc.info(docxml, nil)))
       .gsub(/, :/, ",\n:"))
@@ -61,11 +61,11 @@ RSpec.describe IsoDoc::M3AAWG do
 
   it "processes pre" do
     input = <<~INPUT
-      <m3d-standard xmlns="https://open.ribose.com/standards/m3d">
+      <m3aawg-standard xmlns="https://open.ribose.com/standards/m3aawg">
       <preface><foreword>
       <pre>ABC</pre>
       </foreword></preface>
-      </m3d-standard>
+      </m3aawg-standard>
     INPUT
     output = <<~OUTPUT
 <?xml version="1.0" encoding="UTF-8"?>
@@ -90,7 +90,7 @@ RSpec.describe IsoDoc::M3AAWG do
 
   it "processes keyword" do
     input = <<~INPUT
-      <m3d-standard xmlns="https://open.ribose.com/standards/m3d">
+      <m3aawg-standard xmlns="https://open.ribose.com/standards/m3aawg">
       <bibdata>
       <copyright>
           <from>2001</from>
@@ -104,7 +104,7 @@ RSpec.describe IsoDoc::M3AAWG do
       <preface><foreword>
       <keyword>ABC</keyword>
       </foreword></preface>
-      </m3d-standard>
+      </m3aawg-standard>
     INPUT
     output = <<~OUTPUT
 <?xml version="1.0" encoding="UTF-8"?>
@@ -129,7 +129,7 @@ RSpec.describe IsoDoc::M3AAWG do
 
   it "processes section names" do
     input = <<~INPUT
-      <m3d-standard xmlns="http://riboseinc.com/isoxml">
+      <m3aawg-standard xmlns="http://riboseinc.com/isoxml">
       <preface>
       <foreword obligation="informative">
          <title>Foreword</title>
@@ -187,11 +187,11 @@ RSpec.describe IsoDoc::M3AAWG do
        </references>
        </clause>
        </bibliography>
-       </m3d-standard>
+       </m3aawg-standard>
     INPUT
     output = <<~OUTPUT
 <?xml version="1.0" encoding="UTF-8"?>
-<m3d-standard xmlns="http://riboseinc.com/isoxml" type="presentation">
+<m3aawg-standard xmlns="http://riboseinc.com/isoxml" type="presentation">
   <preface>
     <clause type="toc" id="_a7d017b4-3644-d3ae-36fd-39d4c02b30e0" displayorder="1">
       <fmt-title depth="1" id="_85ad1418-867e-15df-3a2c-6140fa74607c">Table of contents</fmt-title>
@@ -510,7 +510,7 @@ RSpec.describe IsoDoc::M3AAWG do
       </references>
     </clause>
   </bibliography>
-</m3d-standard>
+</m3aawg-standard>
     OUTPUT
     expect(xmlpp(IsoDoc::M3AAWG::PresentationXMLConvert.new(presxml_options)
       .convert("test", input, true)

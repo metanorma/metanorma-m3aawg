@@ -140,7 +140,7 @@ HDR
 
 BLANK_HDR = <<~"HDR".freeze
   <?xml version="1.0" encoding="UTF-8"?>
-  <m3d-standard xmlns="https://www.metanorma.org/ns/m3d" type="semantic" version="#{Metanorma::M3AAWG::VERSION}">
+  <m3aawg-standard xmlns="https://www.metanorma.org/ns/m3aawg" type="semantic" version="#{Metanorma::M3AAWG::VERSION}">
   <bibdata type="standard">
 
    <title language="en" format="text/plain">Document title</title>

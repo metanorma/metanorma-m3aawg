@@ -1,13 +1,13 @@
 # frozen_string_literal: true
 
 module Metanorma
-  module M3d
+  module M3aawg
     module Html
-      # M3D documents render iso-style: the M3D root registers
+      # M3AAWG documents render iso-style: the M3AAWG root registers
       # alongside the shared standoc sections the model uses
       # (exact-class dispatch, OGC pattern).
       class Renderer < Metanorma::Iso::Html::Renderer
-        register_render "Metanorma::M3d::Document::Root", :render_document
+        register_render "Metanorma::M3aawg::Document::Root", :render_document
         register_render "Metanorma::Standoc::Document::Sections::Preface",
                         :render_preface
         register_render "Metanorma::Standoc::Document::Sections::ClauseSection",
