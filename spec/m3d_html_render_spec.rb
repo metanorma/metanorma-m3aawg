@@ -12,7 +12,7 @@ RSpec.describe "Metanorma::M3d::Html::Renderer" do
   let(:xml) do
     <<~XML
       <metanorma xmlns="https://www.metanorma.org/ns/standoc" \
-type="presentation" flavor="m3d">
+type="presentation" flavor="m3aawg">
         <bibdata type="standard"><title>M3D Test</title></bibdata>
         <sections><clause id="_c1" obligation="normative">
           <title>Scope</title><p id="_p1">The scope.</p>
@@ -32,8 +32,19 @@ type="presentation" flavor="m3d">
     expect(page.at("body").text).to include("The scope.")
   end
 
-  it "is the renderer the flavor registry resolves" do
-    entry = Metanorma::Core::Flavors.find(:m3d)
+  # The flavor identity is m3aawg end to end: the registration feeds
+  # flavor_name, which feeds Theme.load — a legacy m3d name here raises
+  # "Unknown HTML theme: m3d" (metanorma-iso#1918).
+  it "renders through the m3aawg theme resolved from the flavor name" do
+    entry = Metanorma::Core::Flavors.find(:m3aawg)
+    expect(entry).not_to be_nil
     expect(entry.renderers[:html].call(nil)).to eq(Metanorma::M3d::Html::Renderer)
+
+    model = Metanorma::M3d::Document::Root.from_xml(xml)
+    html = entry.renderers[:html].call(model)
+                      .new.generate_full_document(model)
+    # The m3aawg theme primary flows into the emitted CSS: Theme.load
+    # resolved the renamed identity, cover included, no raise.
+    expect(html).to include("#69C5DC")
   end
 end

@@ -43,8 +43,8 @@ require "metanorma-core"
 # line of metanorma-core; skip silently on resolutions without it.
 if defined?(Metanorma::Core::Flavors)
   Metanorma::Core::Flavors.register(Metanorma::Core::Flavor.new(
-                                      name: :m3d,
-                                      gem: "metanorma-m3d",
+                                      name: :m3aawg,
+                                      gem: "metanorma-m3aawg",
                                       model_root: Metanorma::M3d::Document::Root,
                                       pubid_module: nil,
                                       renderers: { html: lambda do |_document, **_options|
