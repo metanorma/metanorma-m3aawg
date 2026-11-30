@@ -6,8 +6,8 @@ require "metanorma/generic/validate"
 module Metanorma
   module M3AAWG
     class Converter < Metanorma::Generic::Converter
-      XML_ROOT_TAG = "m3d-standard".freeze
-      XML_NAMESPACE = "https://www.metanorma.org/ns/m3d".freeze
+      XML_ROOT_TAG = "m3aawg-standard".freeze
+      XML_NAMESPACE = "https://www.metanorma.org/ns/m3aawg".freeze
 
       register_for "m3aawg"
 

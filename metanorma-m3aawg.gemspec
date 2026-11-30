@@ -8,13 +8,11 @@ Gem::Specification.new do |spec|
   spec.authors       = ["Ribose Inc."]
   spec.email         = ["open.source@ribose.com"]
 
-  spec.summary       = "metanorma-m3d lets you write M3AAWG Documents in AsciiDoc."
+  spec.summary       = "metanorma-m3aawg lets you write M3AAWG Documents in AsciiDoc."
   spec.description   = <<~DESCRIPTION
-    metanorma-m3d lets you write M3AAWG Documents in AsciiDoc syntax.
+    metanorma-m3aawg lets you write M3AAWG Documents in AsciiDoc syntax.
 
     This gem is in active development.
-
-    Formerly known as asciidoctor-m3d, metanorma-m3d.
   DESCRIPTION
 
   spec.homepage      = "https://github.com/metanorma/metanorma-m3aawg"

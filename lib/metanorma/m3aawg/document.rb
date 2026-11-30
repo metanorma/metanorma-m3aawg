@@ -3,38 +3,24 @@
 require "metanorma/standoc"
 require "metanorma/iso/document"
 # Forward-declare parent namespace so this file is safe to require
-# directly (without first requiring metanorma/m3d.rb).
+# directly (without first requiring metanorma/m3aawg.rb).
 module Metanorma
-  module M3d
+  module M3aawg
   end
 end
 
 
 module Metanorma
-  module M3d::Document
-    autoload :Metadata, "metanorma/m3d/document/metadata"
-    autoload :Root, "metanorma/m3d/document/root"
+  module M3aawg::Document
+    autoload :Metadata, "metanorma/m3aawg/document/metadata"
+    autoload :Root, "metanorma/m3aawg/document/root"
   end
 end
 
-
-# Backwards-compat alias so external consumers that reference
-# Metanorma::M3dDocument keep resolving during the transition.
-module Metanorma
-  existing = defined?(Metanorma::M3dDocument) && Metanorma::M3dDocument
-  if !existing.equal?(Metanorma::M3d::Document)
-    Metanorma.send(:remove_const, :M3dDocument) if existing
-    M3dDocument = Metanorma::M3d::Document
-  end
-end
 
 require_relative "registers"
 
-Metanorma::M3d::Registers.setup
-
-module Metanorma
-  deprecate_constant :M3dDocument
-end
+Metanorma::M3aawg::Registers.setup
 
 require "metanorma-core"
 
@@ -45,11 +31,11 @@ if defined?(Metanorma::Core::Flavors)
   Metanorma::Core::Flavors.register(Metanorma::Core::Flavor.new(
                                       name: :m3aawg,
                                       gem: "metanorma-m3aawg",
-                                      model_root: Metanorma::M3d::Document::Root,
+                                      model_root: Metanorma::M3aawg::Document::Root,
                                       pubid_module: nil,
                                       renderers: { html: lambda do |_document, **_options|
-                                        require "metanorma/m3d/html"
-                                        Metanorma::M3d::Html::Renderer
+                                        require "metanorma/m3aawg/html"
+                                        Metanorma::M3aawg::Html::Renderer
                                       end },
                                     ))
 end

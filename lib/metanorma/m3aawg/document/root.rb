@@ -2,15 +2,15 @@
 
 require "metanorma/standoc"
 module Metanorma
-  module M3d::Document
+  module M3aawg::Document
     class Root < Lutaml::Model::Serializable
       include Metanorma::Standoc::Document::RootAttributes
 
       def self.lutaml_default_register
-        :m3d_document
+        :m3aawg_document
       end
 
-      attribute :bibdata, Metadata::M3dBibliographicItem
+      attribute :bibdata, Metadata::M3aawgBibliographicItem
       attribute :preface,
                 Metanorma::Standoc::Document::Sections::Preface
       attribute :sections,

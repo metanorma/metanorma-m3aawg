@@ -102,7 +102,7 @@ RSpec.describe Metanorma::M3AAWG::Processor do
   it "generates HTML from IsoDoc XML" do
     FileUtils.rm_f "test.xml"
     processor.output(<<~"INPUT", "test.xml", "test.html", :html)
-              <m3d-standard xmlns="http://riboseinc.com/isoxml">
+              <m3aawg-standard xmlns="http://riboseinc.com/isoxml">
       <sections>
       <terms id="H" obligation="normative"><title>1.<tab/>Terms, Definitions, Symbols and Abbreviated Terms</title>
         <term id="J">
@@ -111,7 +111,7 @@ RSpec.describe Metanorma::M3AAWG::Processor do
       </term>
        </terms>
        </sections>
-       </m3d-standard>
+       </m3aawg-standard>
     INPUT
     expect(xmlpp(strip_guid(File.read("test.html", encoding: "utf-8")
       .gsub(%r{^.*<main}m, "<main")
