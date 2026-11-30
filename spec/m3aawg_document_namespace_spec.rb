@@ -3,32 +3,21 @@
 # Self-contained: avoids pulling in the gem's full spec_helper (which
 # may load unrelated code with pre-existing pubid-* dependency issues).
 require "bundler/setup"
-require "metanorma/m3d/document"
+require "metanorma/m3aawg/document"
 
-RSpec.describe "Metanorma::M3d::Document namespace" do
+RSpec.describe "Metanorma::M3aawg::Document namespace" do
   describe "canonical namespace" do
-    it "exposes Metanorma::M3d::Document as a Module" do
-      expect(Metanorma::M3d::Document).to be_a(Module)
+    it "exposes Metanorma::M3aawg::Document as a Module" do
+      expect(Metanorma::M3aawg::Document).to be_a(Module)
     end
 
     it "exposes Root with the canonical name" do
-      expect(Metanorma::M3d::Document::Root.name)
-        .to eq("Metanorma::M3d::Document::Root")
+      expect(Metanorma::M3aawg::Document::Root.name)
+        .to eq("Metanorma::M3aawg::Document::Root")
     end
 
     it "Root is a lutaml Serializable" do
-      expect(Metanorma::M3d::Document::Root < Lutaml::Model::Serializable).to be(true)
-    end
-  end
-
-  describe "backwards-compat alias" do
-    it "Metanorma::M3dDocument aliases to the new namespace" do
-      expect(Metanorma::M3dDocument).to eq(Metanorma::M3d::Document)
-    end
-
-    it "the alias preserves class identity" do
-      expect(Metanorma::M3dDocument::Root.equal?(
-               Metanorma::M3d::Document::Root)).to be(true)
+      expect(Metanorma::M3aawg::Document::Root < Lutaml::Model::Serializable).to be(true)
     end
   end
 
