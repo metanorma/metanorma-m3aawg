@@ -28,3 +28,15 @@ module Metanorma
 end
 Metanorma::Registry.instance.register(Metanorma::M3AAWG::Processor)
 
+# Registry styling: the flavor owns its index theme, registered
+# programmatically with the metanorma-document theme system
+# (metanorma-document#219: the engine carries no brand themes).
+begin
+  require "metanorma/html"
+  Metanorma::Html::Theme.register_themes_dir(
+    File.expand_path("m3aawg/themes", __dir__),
+  )
+rescue LoadError
+  # metanorma-document unavailable; registry styling inert
+end
+
