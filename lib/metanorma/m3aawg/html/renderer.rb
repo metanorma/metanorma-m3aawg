@@ -8,6 +8,21 @@ module Metanorma
       # (exact-class dispatch, OGC pattern).
       class Renderer < Metanorma::Iso::Html::Renderer
         register_render "Metanorma::M3aawg::Document::Root", :render_document
+
+        # --- Flavor theme wiring ---
+
+        # The flavor's own theme dir, loaded through the same
+        # Theme.from_theme_dir path the harness's theme_override seam
+        # uses (BaseRenderer#load_theme_override): M3AAWG rendering
+        # reads this gem's theme.yaml directly and never falls back to
+        # the engine's data/themes copies. An explicit `theme:` passed
+        # to Generator.generate still wins.
+        def resolve_theme
+          return load_theme_override(@theme_override) if @theme_override
+
+          Metanorma::Html::Theme.from_theme_dir(THEME_DIR)
+        end
+
         register_render "Metanorma::Standoc::Document::Sections::Preface",
                         :render_preface
         register_render "Metanorma::Standoc::Document::Sections::ClauseSection",
