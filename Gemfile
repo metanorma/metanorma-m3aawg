@@ -7,7 +7,7 @@ gem "metanorma-mirror", "~> 1.0"
 # Canonical line: the relaton 3.x prerelease monogem over the gem mains.
 # The cross-PR feature branches these pins used to track have merged.
 gem "metanorma", "~> 2.5.14"
-gem "metanorma-standoc", "~> 3.5.7"
+gem "metanorma-standoc", "~> 3.5.42"
 gem "metanorma-document", "~> 0.5.15"
 gem "metanorma-iso", github: "metanorma/metanorma-iso", branch: "main"
 gem "metanorma-core", "~> 0.2.7" # published flavor/taste table (metanorma-core#18)
