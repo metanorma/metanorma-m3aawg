@@ -67,8 +67,15 @@ module Metanorma
         IsoDoc::M3AAWG::PresentationXMLConvert.new(html_extract_attributes(node))
       end
 
+      # HTML comes from the document-model engine (metanorma-core); the old
+      # IsoDoc HTML converter is removed.
       def html_converter(node)
-        IsoDoc::M3AAWG::HtmlConvert.new(html_extract_attributes(node))
+        Metanorma::Core::Isodoc.create(
+          :m3aawg, presxml: false, html_engine: :document,
+                lang: node&.attr("language") || "en",
+                script: (node && html_extract_attributes(node)[:script]) ||
+                  "Latn"
+        )
       end
 
       def doc_converter(node)
