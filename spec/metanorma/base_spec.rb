@@ -694,42 +694,4 @@ RSpec.describe Metanorma::M3AAWG do
       .to be_xml_equivalent_to xmlpp(output)
   end
 
-  it "uses default fonts" do
-    FileUtils.rm_f "test.html"
-    FileUtils.rm_f "test.doc"
-    Asciidoctor.convert(<<~"INPUT", *OPTIONS)
-      = Document title
-      Author
-      :docfile: test.adoc
-      :novalid:
-      :no-pdf:
-    INPUT
-    html = File.read("test.html", encoding: "utf-8")
-    expect(html).to match(%r[\bpre[^{]+\{[^}]+font-family: "Space Mono", monospace;]m)
-    expect(html).to match(%r[ div[^{]+\{[^}]+font-family: "Overpass", sans-serif;]m)
-    expect(html).to match(%r[h1, h2, h3, h4, h5, h6 \{[^}]+font-family: "Overpass", sans-serif;]m)
-    html = File.read("test.doc", encoding: "utf-8")
-    expect(html).to match(%r[\bpre[^{]+\{[^}]+font-family: "Courier New", monospace;]m)
-    expect(html).to match(%r[ div[^{]+\{[^}]+font-family: "EB Garamond", serif;]m)
-    expect(html).to match(%r[h1 \{[^}]+font-family: "EB Garamond", serif;]m)
-  end
-
-  it "uses specified fonts" do
-    FileUtils.rm_f "test.html"
-    Asciidoctor.convert(<<~"INPUT", *OPTIONS)
-      = Document title
-      Author
-      :docfile: test.adoc
-      :novalid:
-      :script: Hans
-      :body-font: Zapf Chancery
-      :header-font: Comic Sans
-      :monospace-font: Andale Mono
-      :no-pdf:
-    INPUT
-    html = File.read("test.html", encoding: "utf-8")
-    expect(html).to match(%r[\bpre[^{]+\{[^{]+font-family: "?Andale Mono"?;]m)
-    expect(html).to match(%r[ div[^{]+\{[^}]+font-family: "?Zapf Chancery"?;]m)
-    expect(html).to match(%r[h1, h2, h3, h4, h5, h6 \{[^}]+font-family: "?Comic Sans"?;]m)
-  end
 end

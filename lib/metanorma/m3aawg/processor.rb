@@ -39,8 +39,11 @@ module Metanorma
       def output(isodoc_node, inname, outname, format, options = {})
         case format
         when :html
-          IsoDoc::M3AAWG::HtmlConvert.new(options)
-            .convert(inname, isodoc_node, nil, outname)
+          Metanorma::Core::Isodoc.create(
+            :m3aawg, presxml: false, html_engine: :document,
+                  lang: options[:language] || "en",
+                  script: options[:script] || "Latn"
+          ).convert(inname, isodoc_node, nil, outname)
         when :doc
           IsoDoc::M3AAWG::WordConvert.new(options)
             .convert(inname, isodoc_node, nil, outname)
