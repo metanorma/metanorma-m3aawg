@@ -29,14 +29,10 @@ Gem::Specification.new do |spec|
 
   spec.add_dependency "asciidoctor"
   spec.add_dependency "htmlentities", "~> 4.3.4"
-  spec.add_dependency "isodoc", "~> 3.7.9"
+  spec.add_dependency "metanorma", "~> 3.0"
   spec.add_dependency "lutaml", "~> 0.12.0"
-  spec.add_dependency "metanorma", "~> 2.5.14"
-  spec.add_dependency "metanorma-core", "~> 0.2.7"
   spec.add_dependency "metanorma-document", "~> 0.5.15"
-  spec.add_dependency "metanorma-generic", "~> 3.5.1"
   spec.add_dependency "metanorma-iso"
-  spec.add_dependency "metanorma-standoc", "~> 3.5.42"
   spec.add_dependency "thread_safe"
 
   spec.add_development_dependency "canon", "~> 0.3"
