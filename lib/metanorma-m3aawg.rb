@@ -8,5 +8,6 @@ require "metanorma"
 
 if defined? Metanorma::Registry
   require_relative "metanorma/m3aawg"
+  require_relative "metanorma/m3aawg/document"
   Metanorma::Registry.instance.register(Metanorma::M3AAWG::Processor)
 end
