@@ -10,14 +10,14 @@ RSpec.describe "the metanorma-m3aawg LADL label-style profile" do
   end
 
   it "loads through Kaleidl.load_profile" do
-    profile = Kaleidl.load_profile(profile_path)
+    profile = Kaleidl.load_profile(profile_path).to_h
     style = profile["instances"].find { |i| i["type"] == "LabelStyle" }
     expect(style["properties"]["name"]).to eq("M3aawg Label Style")
     expect(style["properties"]["labellers"]).not_to be_empty
   end
 
   it "renders the m3aawg annex vocabulary through the flavor i18n delta" do
-    profile = Kaleidl.load_profile(profile_path)
+    profile = Kaleidl.load_profile(profile_path).to_h
     tree = {
       "id" => "doc", "type" => "document", "context" => "DocumentContext",
       "children" => [
