@@ -12,9 +12,25 @@ RSpec.describe Metanorma::M3AAWG::Processor do
   end
 
   it "registers output formats against metanorma" do
-    expect(processor.output_formats.sort).to eq [[:doc, "doc"], [:html, "html"],
-                                                 [:pdf, "pdf"], [:presentation, "presentation.xml"],
+    expect(processor.output_formats.sort).to eq [[:doc, "doc"], [:docx, "docx"],
+                                                 [:html, "html"], [:pdf, "pdf"], [:presentation, "presentation.xml"],
                                                  [:rxl, "rxl"], [:xml, "xml"]]
+  end
+
+  it "routes :docx to Metanorma::Docx and uses presentation XML for it" do
+    node = Nokogiri::XML("<x/>")
+    expect(Metanorma::Docx).to receive(:convert).with(node, "out.docx")
+    expect(IsoDoc::M3AAWG::WordConvert).not_to receive(:new)
+    processor.output(node, "in.xml", "out.docx", :docx, {})
+    expect(processor.use_presentation_xml(:docx)).to be true
+  end
+
+  it "keeps :doc on the legacy WordConvert, not Metanorma::Docx" do
+    converter = instance_double(IsoDoc::M3AAWG::WordConvert)
+    expect(IsoDoc::M3AAWG::WordConvert).to receive(:new).and_return(converter)
+    expect(converter).to receive(:convert).with("in.xml", nil, nil, "out.doc")
+    expect(Metanorma::Docx).not_to receive(:convert)
+    processor.output(nil, "in.xml", "out.doc", :doc, {})
   end
 
   it "registers version against metanorma" do
