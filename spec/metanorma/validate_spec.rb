@@ -1,9 +1,11 @@
 require "spec_helper"
 require "fileutils"
+require "json"
 
 RSpec.describe Metanorma::M3AAWG do
-  def err_html
-    File.read("test.err.html").delete("\u200B")
+  def diagnostics_messages
+    JSON.parse(File.read("test.diagnostics.json"))["diagnostics"]
+      .map { |d| d["message"] }.join("\n")
   end
 
   context "when xref_error.adoc compilation" do
@@ -30,7 +32,7 @@ RSpec.describe Metanorma::M3AAWG do
   end
 
   it "Warns of illegal doctype" do
-    FileUtils.rm_f "test.err.html"
+    FileUtils.rm_f "test.diagnostics.json"
     Asciidoctor.convert(<<~"INPUT", backend: :m3aawg, header_footer: true)
       = Document title
       Author
@@ -41,11 +43,12 @@ RSpec.describe Metanorma::M3AAWG do
 
       text
     INPUT
-    expect(err_html).to include "pizza is not a legal document type"
+    expect(diagnostics_messages)
+      .to include "pizza is not a legal document type"
   end
 
   it "Warns of illegal status" do
-    FileUtils.rm_f "test.err.html"
+    FileUtils.rm_f "test.diagnostics.json"
     Asciidoctor.convert(<<~"INPUT", backend: :m3aawg, header_footer: true)
       = Document title
       Author
@@ -56,6 +59,7 @@ RSpec.describe Metanorma::M3AAWG do
 
       text
     INPUT
-    expect(err_html).to include "pizza is not a recognised status"
+    expect(diagnostics_messages)
+      .to include "pizza is not a recognised status"
   end
 end
