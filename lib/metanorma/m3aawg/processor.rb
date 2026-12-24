@@ -9,6 +9,33 @@ module Metanorma
       # output, so two writes must not overlap.
       DOCX_LOCK = Thread::Mutex.new
 
+      # Page header, footer and logo of DOCX, worded as in the Word
+      # template; the %{...} are filled by Metanorma::Docx from bibdata.
+      DOCX_GROUP = "Messaging, Malware and Mobile Anti-Abuse Working Group"
+      DOCX_TITLE = "%{title}%[, Version %{edition}]"
+      DOCX_PAGE = {
+        header: "",
+        footer: "#{DOCX_TITLE}\t%{page}",
+        even_header: "",
+        even_footer: "\t%{page}",
+        cover_footer: [
+          "\tM³AAWG\t",
+          "\t#{DOCX_GROUP}\t",
+          "\tP.O. Box 29920 ■ San Francisco, CA 94129-0920 ■ " \
+          "www.M3AAWG.org ■ info@M3AAWG.org\t",
+          DOCX_TITLE,
+        ],
+        closing_footer: [
+          "As with all M3AAWG documents that we publish, please check the " \
+          "M3AAWG website (www.m3aawg.org) for updates to this paper.",
+          "© %{year} copyright by the #{DOCX_GROUP} (M3AAWG)",
+          "%{identifier}",
+        ],
+        logo: File.join(__dir__, "m3aawg-logo.jpg"),
+        logo_width: 242, # points
+        front_matter_numbering: nil, # one arabic sequence
+      }.freeze
+
       def configuration
         Metanorma::M3AAWG.configuration
       end
@@ -64,7 +91,8 @@ module Metanorma
           ).convert(inname, isodoc_node, nil, outname)
         when :doc, :docx
           DOCX_LOCK.synchronize do
-            Metanorma::Docx.convert(isodoc_node || inname, outname)
+            Metanorma::Docx.convert(isodoc_node || inname, outname,
+                                    **DOCX_PAGE)
           end
         when :pdf
           IsoDoc::M3AAWG::PdfConvert.new(options)
