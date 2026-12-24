@@ -1,4 +1,6 @@
 require "isodoc"
+require "isodoc/generic/init"
+require_relative "base_convert"
 require_relative "metadata"
 require_relative "xref"
 require_relative "i18n"
@@ -11,14 +13,24 @@ module IsoDoc
       end
 
       def xref_init(lang, script, _klass, labels, options)
-        html = WordConvert.new(language: lang, script: script)
-        @xrefs = Xref.new(lang, script, html, labels, options)
+        @xrefs = Xref.new(lang, script, xref_host(lang, script), labels,
+                          options)
+      end
+
+      def xref_host(lang, script)
+        XrefHost.new(language: lang, script: script)
       end
 
       def i18n_init(lang, script, locale, i18nyaml = nil)
         @i18n = I18n.new(lang, script, locale: locale,
                                        i18nyaml: i18nyaml || @i18nyaml)
       end
+    end
+
+    # Xref host: the M3AAWG converter behaviour without an output format
+    class XrefHost < IsoDoc::Generic::XrefHost
+      include BaseRender
+      include Init
     end
   end
 end

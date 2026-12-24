@@ -50,8 +50,8 @@ module Metanorma
         presentation_xml_converter(node).convert("#{@filename}.xml")
         html_converter(node).convert("#{@filename}.presentation.xml", nil,
                                      false, "#{@filename}.html")
-        doc_converter(node).convert("#{@filename}.presentation.xml", nil,
-                                    false, "#{@filename}.doc")
+        Processor.new.output(nil, "#{@filename}.presentation.xml",
+                             "#{@filename}.docx", :docx)
         pdf_converter(node)&.convert("#{@filename}.presentation.xml", nil,
                                      false, "#{@filename}.pdf")
       end
@@ -77,10 +77,6 @@ module Metanorma
                   "Latn",
                 fonts: document_fonts(node)
         )
-      end
-
-      def doc_converter(node)
-        IsoDoc::M3AAWG::WordConvert.new(doc_extract_attributes(node))
       end
 
       def pdf_converter(node)
