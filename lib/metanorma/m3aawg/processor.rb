@@ -25,12 +25,6 @@ module Metanorma
           "www.M3AAWG.org ■ info@M3AAWG.org\t",
           DOCX_TITLE,
         ],
-        closing_footer: [
-          "As with all M3AAWG documents that we publish, please check the " \
-          "M3AAWG website (www.m3aawg.org) for updates to this paper.",
-          "© %{year} copyright by the #{DOCX_GROUP} (M3AAWG)",
-          "%{identifier}",
-        ],
         logo: File.join(__dir__, "m3aawg-logo.jpg"),
         logo_width: 242, # points
         front_matter_numbering: nil, # one arabic sequence

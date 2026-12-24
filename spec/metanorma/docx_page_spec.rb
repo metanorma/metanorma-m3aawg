@@ -64,13 +64,16 @@ RSpec.describe Metanorma::M3AAWG::Processor do
       "M³AAWG", "Messaging, Malware and Mobile Anti-Abuse Working Group",
       "P.O. Box 29920 ■ San Francisco, CA 94129-0920 ■ www.M3AAWG.org ■ " \
       "info@M3AAWG.org",
-      "Doc title, Version 2",
-      "As with all M3AAWG documents that we publish, please check the " \
-      "M3AAWG website (www.m3aawg.org) for updates to this paper.",
-      "© 2026 copyright by the Messaging, Malware and Mobile Anti-Abuse " \
-      "Working Group (M3AAWG)",
-      "9001:2026"
+      "Doc title, Version 2"
     )
+  end
+
+  # The old template held a closing page with the website notice, but no old
+  # document ever created it.
+  it "adds no page after the document" do
+    document = Nokogiri::XML(parts["word/document.xml"])
+
+    expect(document.xpath("//w:sectPr").size).to eq 1
   end
 
   it "numbers the pages in the footer" do
