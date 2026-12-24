@@ -4,6 +4,32 @@ require "metanorma/docx"
 module Metanorma
   module M3AAWG
     class Processor < Metanorma::Generic::Processor
+      # :doc and :docx name one file and the compile runs output formats on
+      # parallel threads; the DOCX writer's temporary file is named after the
+      # output, so two writes must not overlap.
+      DOCX_LOCK = Thread::Mutex.new
+
+      # Page header, footer and logo of DOCX, worded as in the Word
+      # template; the %{...} are filled by Metanorma::Docx from bibdata.
+      DOCX_GROUP = "Messaging, Malware and Mobile Anti-Abuse Working Group"
+      DOCX_TITLE = "%{title}%[, Version %{edition}]"
+      DOCX_PAGE = {
+        header: "",
+        footer: "#{DOCX_TITLE}\t%{page}",
+        even_header: "",
+        even_footer: "\t%{page}",
+        cover_footer: [
+          "\tM³AAWG\t",
+          "\t#{DOCX_GROUP}\t",
+          "\tP.O. Box 29920 ■ San Francisco, CA 94129-0920 ■ " \
+          "www.M3AAWG.org ■ info@M3AAWG.org\t",
+          DOCX_TITLE,
+        ],
+        logo: File.join(__dir__, "m3aawg-logo.jpg"),
+        logo_width: 242, # points
+        front_matter_numbering: nil, # one arabic sequence
+      }.freeze
+
       def configuration
         Metanorma::M3AAWG.configuration
       end
@@ -17,7 +43,7 @@ module Metanorma
       def output_formats
         super.merge(
           html: "html",
-          doc: "doc",
+          doc: "docx", # another name for :docx: same converter, same file
           docx: "docx",
           pdf: "pdf",
         )
@@ -26,7 +52,7 @@ module Metanorma
       # Metanorma::Docx reads presentation XML: without this the compile
       # hands :docx the semantic XML, which has no fmt-* renderings.
       def use_presentation_xml(ext)
-        return true if ext == :docx
+        return true if %i[doc docx].include?(ext)
 
         super
       end
@@ -57,12 +83,11 @@ module Metanorma
                   script: options[:script] || "Latn",
                   fonts: fonts.empty? ? nil : fonts
           ).convert(inname, isodoc_node, nil, outname)
-        when :doc
-          IsoDoc::M3AAWG::WordConvert.new(options)
-            .convert(inname, isodoc_node, nil, outname)
-        when :docx
-          # Shared core DOCX converter; :doc stays on the legacy WordConvert.
-          Metanorma::Docx.convert(isodoc_node || inname, outname)
+        when :doc, :docx
+          DOCX_LOCK.synchronize do
+            Metanorma::Docx.convert(isodoc_node || inname, outname,
+                                    **DOCX_PAGE)
+          end
         when :pdf
           IsoDoc::M3AAWG::PdfConvert.new(options)
             .convert(inname, isodoc_node, nil, outname)

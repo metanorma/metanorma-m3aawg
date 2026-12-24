@@ -22,9 +22,9 @@ The preferred way to invoke this gem is via the `metanorma` script:
 
 [source,console]
 ----
-$ metanorma --type m3aawg a.adoc                   # output HTML and DOC
+$ metanorma --type m3aawg a.adoc                   # output HTML and DOCX
 $ metanorma --type m3aawg --extensions html a.adoc # output just HTML
-$ metanorma --type m3aawg --extensions doc a.adoc  # output just DOC
+$ metanorma --type m3aawg --extensions docx a.adoc # output just DOCX
 $ metanorma --type m3aawg --extensions xml a.adoc  # output Metanorma XML
 ----
 
@@ -34,7 +34,9 @@ reported to console against the XML, and are intended for users to
 check that they have provided all necessary components of the
 document.
 
-The gem then converts the XML into output formats such as HTML and DOC.
+The gem then converts the XML into output formats such as HTML and DOCX (Word).
+`--extensions doc` is another name for `docx`: it writes the same `.docx`
+file.
 
 === Installation
 

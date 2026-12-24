@@ -86,6 +86,7 @@ RSpec.describe Metanorma::M3AAWG do
   it "converts a blank document" do
     FileUtils.rm_f "test.html"
     FileUtils.rm_f "test.doc"
+    FileUtils.rm_f "test.docx"
     FileUtils.rm_f "test.pdf"
     input = <<~INPUT
       = Document title
@@ -171,7 +172,8 @@ RSpec.describe Metanorma::M3AAWG do
     expect(xmlpp(strip_guid(Asciidoctor.convert(input, *OPTIONS))))
       .to be_xml_equivalent_to xmlpp(output)
     expect(File.exist?("test.html")).to be true
-    expect(File.exist?("test.doc")).to be true
+    expect(File.exist?("test.docx")).to be true
+    expect(File.exist?("test.doc")).to be false
     expect(File.exist?("test.pdf")).to be true
   end
 

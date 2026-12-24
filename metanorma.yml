@@ -14,18 +14,6 @@ htmlcoverpage: lib/isodoc/m3aawg/html/html_m3aawg_titlepage.html
 htmlintropage: lib/isodoc/m3aawg/html/html_m3aawg_intro.html
 htmlstylesheet: lib/isodoc/m3aawg/html/htmlstyle.scss
 scripts: lib/isodoc/m3aawg/html/scripts.html
-word_bodyfont: '"EB Garamond",serif'
-word_headerfont: '"EB Garamond",serif'
-word_monospacefont: '"Courier New",monospace'
-word_normalfontsize: "11.0pt"
-word_monospacefontsize: "9.0pt"
-word_smallerfontsize: "10.0pt"
-word_footnotefontsize: "10.0pt"
-standardstylesheet: lib/isodoc/m3aawg/html/m3aawg.scss
-header: lib/isodoc/m3aawg/html/header.html
-wordcoverpage: ""
-wordintropage: lib/isodoc/m3aawg/html/word_m3aawg_intro.html
-wordstylesheet: lib/isodoc/m3aawg/html/wordstyle.scss
 webfont:
   - "https://fonts.googleapis.com/css?family=Overpass:300,300i,600,900"
   - "https://fonts.googleapis.com/css?family=Open+Sans:300,300i,400,400i,600,600i|Space+Mono:400,700"

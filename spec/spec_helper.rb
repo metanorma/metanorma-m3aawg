@@ -7,9 +7,10 @@ require "bundler/setup"
 require "asciidoctor"
 require "metanorma-m3aawg"
 require "metanorma/m3aawg"
-require "isodoc/m3aawg/word_convert"
 require "metanorma/standoc"
 require "rspec/matchers"
+require "zip"
+require "tmpdir"
 require "canon/rspec_matchers"
 require "isodoc/spec_helpers/canon_html_input_guard"
 require "htmlentities"
@@ -206,6 +207,12 @@ HTML_HDR = <<~"HDR".freeze
   <br/>
   <div class="main-section">
 HDR
+
+def docx_text(path)
+  Zip::File.open(path) do |zip|
+    Nokogiri::XML(zip.read("word/document.xml")).xpath("//w:t").map(&:text).join
+  end
+end
 
 def mock_pdf
   allow(::Mn2pdf).to receive(:convert) do |url, output, _c, _d|

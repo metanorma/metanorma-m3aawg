@@ -11,26 +11,54 @@ RSpec.describe Metanorma::M3AAWG::Processor do
     expect(processor).not_to be nil
   end
 
-  it "registers output formats against metanorma" do
-    expect(processor.output_formats.sort).to eq [[:doc, "doc"], [:docx, "docx"],
-                                                 [:html, "html"], [:pdf, "pdf"], [:presentation, "presentation.xml"],
-                                                 [:rxl, "rxl"], [:xml, "xml"]]
+  it "registers output formats against metanorma, :doc naming a .docx" do
+    expect(processor.output_formats.sort).to eq [
+      [:doc, "docx"], [:docx, "docx"], [:html, "html"], [:pdf, "pdf"],
+      [:presentation, "presentation.xml"], [:rxl, "rxl"], [:xml, "xml"]
+    ]
   end
 
-  it "routes :docx to Metanorma::Docx and uses presentation XML for it" do
-    node = Nokogiri::XML("<x/>")
-    expect(Metanorma::Docx).to receive(:convert).with(node, "out.docx")
-    expect(IsoDoc::M3AAWG::WordConvert).not_to receive(:new)
-    processor.output(node, "in.xml", "out.docx", :docx, {})
-    expect(processor.use_presentation_xml(:docx)).to be true
+  %i[doc docx].each do |format|
+    it "writes DOCX from presentation XML for :#{format}" do
+      presentation = File.expand_path(
+        "../fixtures/m3aawg/policy/document.presentation.xml", __dir__
+      )
+      Dir.mktmpdir do |dir|
+        out = File.join(dir, "document.docx")
+        processor.output(nil, presentation, out, format, {})
+        expect(docx_text(out)).to include("Financial Sustainability")
+        expect(Dir.children(dir)).to eq ["document.docx"]
+      end
+      expect(processor.use_presentation_xml(format)).to be true
+    end
   end
 
-  it "keeps :doc on the legacy WordConvert, not Metanorma::Docx" do
-    converter = instance_double(IsoDoc::M3AAWG::WordConvert)
-    expect(IsoDoc::M3AAWG::WordConvert).to receive(:new).and_return(converter)
-    expect(converter).to receive(:convert).with("in.xml", nil, nil, "out.doc")
-    expect(Metanorma::Docx).not_to receive(:convert)
-    processor.output(nil, "in.xml", "out.doc", :doc, {})
+  it "does not write the one .docx file from :doc and :docx at once" do
+    running = 0
+    overlaps = 0
+    allow(Metanorma::Docx).to receive(:convert) do
+      overlaps += 1 if (running += 1) > 1
+      sleep 0.1
+      running -= 1
+    end
+    %i[doc docx].map do |format|
+      Thread.new { processor.output(nil, "in.xml", "out.docx", format, {}) }
+    end.each(&:join)
+    expect(overlaps).to eq 0
+  end
+
+  it "compiles a request for :doc and :docx into one .docx file" do
+    Dir.mktmpdir do |dir|
+      source = File.join(dir, "document.adoc")
+      File.write(source, "#{ASCIIDOC_BLANK_HDR}== Scope\n\nParagraph one.\n")
+      compile = Metanorma::Compile.new
+      compile.compile(source, type: "m3aawg", extension_keys: %i[doc docx],
+                              agree_to_terms: true, no_install_fonts: true)
+      expect(compile.errors).to eq []
+      expect(Dir.glob("*.doc*", base: dir)).to eq ["document.docx"]
+      expect(docx_text(File.join(dir, "document.docx")))
+        .to include("Paragraph one.")
+    end
   end
 
   it "registers version against metanorma" do
