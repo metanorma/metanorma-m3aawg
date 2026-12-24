@@ -1,0 +1,30 @@
+= DOCX content check for M3AAWG
+
+`script/docx_content_check.rb` (metanorma/metanorma) was run on the DOCX that
+`Metanorma::Docx.convert` writes from
+`spec/fixtures/m3aawg/policy/document.presentation.xml`.
+
+Result: `FAIL`. Counts are found/expected.
+
+[cols="1,1,1"]
+|===
+| Type | Found/expected | Verdict
+
+| paragraphs | 18/21 | 3 missing (4 ids listed below)
+| headings | 7/0 | no loss: the check counts none in this fixture, the DOCX has them
+| footnotes | 1/0 | no loss: the check counts none in this fixture, the DOCX has one
+| tables, table rows, table cells, figures, images, formulas, math | 0/0 | none in this fixture, so untested
+|===
+
+== Losses
+
+All the missing paragraphs are boilerplate, which the shared converter leaves
+out for every flavor:
+
+* `_2ed28f83-1b90-747a-02bf-36555ae292f9`: copyright line
+* `_299dcfba-ef93-7095-8c28-7f8ffc95374f`: license text ("All rights reserved...")
+* `boilerplate-name`: working group name
+* `_964db264-9358-0046-6625-b137f10b4c9e`: address block
+
+No M3AAWG adapter is added: the fix belongs in the shared converter
+(metanorma/metanorma#1930).
