@@ -9,3 +9,6 @@ gem "metanorma", github: "metanorma/metanorma", branch: "main"
 gem "metanorma-iso", github: "metanorma/metanorma-iso", branch: "main"
 gem "kaleidl", "~> 0.1"
 gem "sassc-embedded", "~> 1.80"
+
+# plugins required by the shared rubocop config (riboseinc/oss-guides)
+gem "rubocop-performance"
