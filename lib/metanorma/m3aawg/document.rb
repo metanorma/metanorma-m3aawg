@@ -12,7 +12,6 @@ end
 
 module Metanorma
   module M3aawg::Document
-    autoload :Metadata, "metanorma/m3aawg/document/metadata"
     autoload :Root, "metanorma/m3aawg/document/root"
   end
 end

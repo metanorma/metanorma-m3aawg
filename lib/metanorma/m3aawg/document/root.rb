@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require "metanorma/standoc"
+require "relaton/iso"
 module Metanorma
   module M3aawg::Document
     class Root < Lutaml::Model::Serializable
@@ -10,7 +11,7 @@ module Metanorma
         :m3aawg_document
       end
 
-      attribute :bibdata, Metadata::M3aawgBibliographicItem
+      attribute :bibdata, ::Relaton::Iso::Bibdata
       attribute :preface,
                 Metanorma::Standoc::Document::Sections::Preface
       attribute :sections,
