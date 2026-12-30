@@ -12,3 +12,4 @@ gem "sassc-embedded", "~> 1.80"
 
 # plugins required by the shared rubocop config (riboseinc/oss-guides)
 gem "rubocop-performance"
+gem "nokogiri", "~> 1.19"
