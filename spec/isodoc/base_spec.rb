@@ -4,7 +4,7 @@ require "fileutils"
 logoloc = File.expand_path(File.join(File.dirname(__FILE__), "..", "..",
                                      "lib", "isodoc", "m3aawg", "html"))
 
-RSpec.describe IsoDoc::M3AAWG do
+RSpec.describe Metanorma::M3AAWG do
 
   it "processes section names" do
     input = <<~INPUT
@@ -391,7 +391,7 @@ RSpec.describe IsoDoc::M3AAWG do
   </bibliography>
 </m3aawg-standard>
     OUTPUT
-    expect(xmlpp(IsoDoc::M3AAWG::PresentationXMLConvert.new(presxml_options)
+    expect(xmlpp(Metanorma::M3AAWG::Presentation::XMLConvert.new(presxml_options)
       .convert("test", input, true)
       .gsub(%r{^.*<body}m, "<body")
       .gsub(%r{</body>.*}m, "</body>")))

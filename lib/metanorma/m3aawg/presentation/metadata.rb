@@ -1,8 +1,9 @@
-require "isodoc"
+require "metanorma/presentation"
 
-module IsoDoc
+module Metanorma
   module M3AAWG
-    class Metadata < IsoDoc::Generic::Metadata
+    module Presentation
+    class Metadata < Metanorma::Generic::Metadata
       def configuration
         Metanorma::M3AAWG.configuration
       end
@@ -36,4 +37,5 @@ module IsoDoc
       end
     end
   end
+end
 end

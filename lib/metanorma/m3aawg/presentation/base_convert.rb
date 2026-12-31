@@ -1,11 +1,14 @@
-require "metanorma-generic"
+require "fileutils"
 
-module IsoDoc
+module Metanorma
   module M3AAWG
-    class Xref < IsoDoc::Xref
+    module Presentation
+    module BaseRender
       def configuration
         Metanorma::M3AAWG.configuration
       end
     end
   end
+end
+
 end

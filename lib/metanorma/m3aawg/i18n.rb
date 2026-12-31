@@ -1,12 +1,9 @@
-require "fileutils"
-
-module IsoDoc
+module Metanorma
   module M3AAWG
-    module BaseRender
+    class I18n < Metanorma::Generic::I18n
       def configuration
         Metanorma::M3AAWG.configuration
       end
     end
   end
 end
-
