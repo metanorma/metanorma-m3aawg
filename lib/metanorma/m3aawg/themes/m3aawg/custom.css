@@ -1,0 +1,9 @@
+/* The light cover uses M3AAWG cyan behind the text. */
+:root:not([data-theme]) .title-section,
+[data-theme="light"] .title-section {
+  color: #102030;
+}
+
+.title-section .cover-title {
+  color: inherit;
+}

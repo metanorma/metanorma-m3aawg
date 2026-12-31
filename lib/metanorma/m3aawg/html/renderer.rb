@@ -23,6 +23,25 @@ module Metanorma
           Metanorma::Html::Theme.from_theme_dir(THEME_DIR)
         end
 
+        def cover_dates_html(bibdata)
+          edition = bibdata.edition.first&.content.to_s.strip
+          return super if edition.empty?
+
+          version = "Version #{escape_html(edition)}"
+          %(<div class="coverpage-edition">#{version}</div>#{super})
+        end
+
+        # Before metanorma#2161 the cover uses extracted text directly.
+        # The same reader also handles labels and document types.
+        unless method_defined?(:cover_date_display)
+          def cover_date_text(value)
+            text = super
+            return text unless value.is_a?(Metanorma::Document::Relaton::DateTime)
+
+            cover_date_display(text)
+          end
+        end
+
         # M3AAWG covers date a document by month and year, as the isodoc
         # title page did ("Updated October 2018").
         def cover_date_display(value)
