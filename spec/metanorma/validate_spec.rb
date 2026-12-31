@@ -13,6 +13,7 @@ RSpec.describe Metanorma::M3AAWG do
 
     around do |example|
       FileUtils.rm_f report
+      FileUtils.rm_f "xref_error.xml.abort"
       example.run
     ensure
       FileUtils.rm_f "xref_error.xml.abort"
@@ -25,6 +26,7 @@ RSpec.describe Metanorma::M3AAWG do
 
     it "reports the unresolved reference and fails the build" do
       mock_pdf
+      expect(File).not_to exist(report)
       expect do
         Metanorma::Compile.new.compile("spec/assets/xref_error.adoc",
                                        type: "m3aawg", install_fonts: false)
