@@ -13,7 +13,7 @@ module Metanorma
       end
 
       def initialize(options)
-        @libdir = File.expand_path("../../isodoc/m3aawg", __dir__)
+        @libdir = File.expand_path("xsl", __dir__)
         super
       end
 
