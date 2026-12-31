@@ -13,7 +13,6 @@ validate_rng_file: lib/metanorma/m3aawg/m3aawg.rng
 htmlcoverpage: lib/isodoc/m3aawg/html/html_m3aawg_titlepage.html
 htmlintropage: lib/isodoc/m3aawg/html/html_m3aawg_intro.html
 htmlstylesheet: lib/isodoc/m3aawg/html/htmlstyle.scss
-scripts: lib/isodoc/m3aawg/html/scripts.html
 webfont:
   - "https://fonts.googleapis.com/css?family=Overpass:300,300i,600,900"
   - "https://fonts.googleapis.com/css?family=Open+Sans:300,300i,400,400i,600,600i|Space+Mono:400,700"
