@@ -1,4 +1,3 @@
-require "asciidoctor" unless defined? Asciidoctor::Converter
 require_relative "metanorma/m3aawg/converter"
 require_relative "metanorma/m3aawg/pdf_convert"
 require_relative "metanorma/m3aawg/presentation/presentation_xml_convert"
