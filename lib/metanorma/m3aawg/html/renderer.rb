@@ -23,6 +23,14 @@ module Metanorma
           Metanorma::Html::Theme.from_theme_dir(THEME_DIR)
         end
 
+        # M3AAWG covers date a document by month and year, as the isodoc
+        # title page did ("Updated October 2018").
+        def cover_date_display(value)
+          IsoDoc::ExtendedDateFormatter.format_iso_date(
+            value, lang: language, year_month: "%B %Y", full: "%B %Y"
+          )
+        end
+
         register_render "Metanorma::Standoc::Document::Sections::Preface",
                         :render_preface
         register_render "Metanorma::Standoc::Document::Sections::ClauseSection",
