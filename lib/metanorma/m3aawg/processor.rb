@@ -37,7 +37,7 @@ module Metanorma
       def initialize # rubocop:disable Lint/MissingSuper
         @short = %i[m3aawg]
         @input_format = :asciidoc
-        @asciidoctor_backend = :m3aawg
+        @converter_backend = :m3aawg
       end
 
       def output_formats
