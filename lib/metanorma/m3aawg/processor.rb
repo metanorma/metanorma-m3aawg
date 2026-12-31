@@ -37,7 +37,7 @@ module Metanorma
       def initialize # rubocop:disable Lint/MissingSuper
         @short = %i[m3aawg]
         @input_format = :asciidoc
-        @asciidoctor_backend = :m3aawg
+        @converter_backend = :m3aawg
       end
 
       def output_formats
@@ -89,10 +89,10 @@ module Metanorma
                                     **DOCX_PAGE)
           end
         when :pdf
-          IsoDoc::M3AAWG::PdfConvert.new(options)
+          Metanorma::M3AAWG::PdfConvert.new(options)
             .convert(inname, isodoc_node, nil, outname)
         when :presentation
-          IsoDoc::M3AAWG::PresentationXMLConvert.new(options)
+          Metanorma::M3AAWG::Presentation::XMLConvert.new(options)
             .convert(inname, isodoc_node, nil, outname)
         else
           super

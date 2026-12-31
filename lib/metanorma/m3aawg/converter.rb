@@ -64,7 +64,7 @@ module Metanorma
       end
 
       def presentation_xml_converter(node)
-        IsoDoc::M3AAWG::PresentationXMLConvert.new(html_extract_attributes(node))
+        Metanorma::M3AAWG::Presentation::XMLConvert.new(html_extract_attributes(node))
       end
 
       # HTML comes from the document-model engine (metanorma-core); the old
@@ -82,7 +82,7 @@ module Metanorma
       def pdf_converter(node)
         return nil if node.attr("no-pdf")
 
-        IsoDoc::M3AAWG::PdfConvert.new(pdf_extract_attributes(node))
+        Metanorma::M3AAWG::PdfConvert.new(pdf_extract_attributes(node))
       end
     end
   end

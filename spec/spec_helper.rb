@@ -13,7 +13,7 @@ require "zip"
 require "nokogiri"
 require "tmpdir"
 require "canon/rspec_matchers"
-require "isodoc/spec_helpers/canon_html_input_guard"
+require "metanorma/spec_helpers/canon_html_input_guard"
 require "htmlentities"
 require "metanorma"
 
