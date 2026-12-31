@@ -45,8 +45,11 @@ module Metanorma
         # M3AAWG covers date a document by month and year, as the isodoc
         # title page did ("Updated October 2018").
         def cover_date_display(value)
+          # Keep the local date so a negative offset adds no extra hyphen
+          # when the formatter counts date components.
+          date = value&.sub(/T\d{2}:\d{2}.*\z/, "")
           IsoDoc::ExtendedDateFormatter.format_iso_date(
-            value, lang: language, year_month: "%B %Y", full: "%B %Y"
+            date, lang: language, year_month: "%B %Y", full: "%B %Y"
           )
         end
 
