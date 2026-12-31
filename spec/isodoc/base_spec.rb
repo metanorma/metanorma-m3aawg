@@ -72,33 +72,33 @@ RSpec.describe IsoDoc::M3AAWG do
 <?xml version="1.0" encoding="UTF-8"?>
 <m3aawg-standard xmlns="http://riboseinc.com/isoxml" type="presentation">
   <preface>
-    <clause type="toc" id="_a7d017b4-3644-d3ae-36fd-39d4c02b30e0" displayorder="1">
-      <fmt-title depth="1" id="_85ad1418-867e-15df-3a2c-6140fa74607c">Table of contents</fmt-title>
+    <clause type="toc" id="_8c160591-316a-722b-a7de-be98a7aac29f" displayorder="1">
+      <fmt-title depth="1" id="_b86fee43-9fcb-721f-f50e-a4bea3ee77eb">Table of contents</fmt-title>
     </clause>
-    <foreword obligation="informative" id="_35c07d65-3cc8-2506-4e2d-1659a39ee2d6" displayorder="2">
-      <title id="_4e4a024a-e93a-eada-2827-b1117b302e42">Foreword</title>
-      <fmt-title depth="1" id="_6aae53af-8a01-f2af-41e8-e6d0f6df9ce0">
-        <semx element="title" source="_4e4a024a-e93a-eada-2827-b1117b302e42">Foreword</semx>
+    <foreword obligation="informative" id="_6af21010-85ae-9892-9f92-6523c9a302d1" displayorder="2">
+      <title id="_2d160a55-1869-0c33-dfd4-84c9e0043767">Foreword</title>
+      <fmt-title depth="1" id="_d2a09033-75f4-451d-cadc-a289a54aeca4">
+        <semx element="title" source="_2d160a55-1869-0c33-dfd4-84c9e0043767">Foreword</semx>
       </fmt-title>
       <p id="A" semx-id="A">This is a preamble</p>
     </foreword>
     <introduction id="B" obligation="informative" semx-id="B" displayorder="3">
-      <title id="_42a5d857-dc1a-62df-06c2-bef772e15765">Introduction</title>
-      <fmt-title depth="1" id="_8e66a6a4-ab45-6be2-29d4-c94085bf60d4">
-        <semx element="title" source="_42a5d857-dc1a-62df-06c2-bef772e15765">Introduction</semx>
+      <title id="_6ac6e17f-84bb-9888-a14b-855afcf01102">Introduction</title>
+      <fmt-title depth="1" id="_7ed572ba-d1d6-3d40-f721-62b63a5db397">
+        <semx element="title" source="_6ac6e17f-84bb-9888-a14b-855afcf01102">Introduction</semx>
       </fmt-title>
       <clause id="C" inline-header="false" obligation="informative" semx-id="C">
-        <title id="_5d18cd62-11ea-d328-7934-0f50e458e99c">Introduction Subsection</title>
-        <fmt-title depth="2" id="_a14e8110-f767-c43d-8613-de9dcce28b8d">
-          <semx element="title" source="_5d18cd62-11ea-d328-7934-0f50e458e99c">Introduction Subsection</semx>
+        <title id="_b9a6d2e1-81a0-b98e-9ba4-63679d7359a6">Introduction Subsection</title>
+        <fmt-title depth="2" id="_65c21c87-b0dd-eaf9-daa8-3a2d51eafb24">
+          <semx element="title" source="_b9a6d2e1-81a0-b98e-9ba4-63679d7359a6">Introduction Subsection</semx>
         </fmt-title>
       </clause>
     </introduction>
   </preface>
   <sections>
     <clause id="D" obligation="normative" semx-id="D" displayorder="7">
-      <title id="_82f1c297-c673-5b3c-cbcb-92d5375c065b">Scope</title>
-      <fmt-title depth="1" id="_f0ef6551-9648-da28-7079-0f2736485765">
+      <title id="_5784f5c0-e94f-16a8-af3e-4e0b6ec87916">Scope</title>
+      <fmt-title depth="1" id="_5d5a692e-faa1-dda0-6ba7-52cac96bd39c">
         <span class="fmt-caption-label">
           <semx element="autonum" source="D">4</semx>
           <span class="fmt-clause-delim">.</span>
@@ -106,7 +106,7 @@ RSpec.describe IsoDoc::M3AAWG do
         <span class="fmt-caption-delim">
           <tab/>
         </span>
-        <semx element="title" source="_82f1c297-c673-5b3c-cbcb-92d5375c065b">Scope</semx>
+        <semx element="title" source="_5784f5c0-e94f-16a8-af3e-4e0b6ec87916">Scope</semx>
       </fmt-title>
       <fmt-xref-label>
         <span class="fmt-element-name">Clause</span>
@@ -115,8 +115,8 @@ RSpec.describe IsoDoc::M3AAWG do
       <p id="E" semx-id="E">Text</p>
     </clause>
     <clause id="H" obligation="normative" semx-id="H" displayorder="5">
-      <title id="_2cefb601-c5e5-95f3-e9da-78b13fdc9222">Terms, definitions, symbols and abbreviated terms</title>
-      <fmt-title depth="1" id="_8cdf6915-2d95-bddd-45a0-b85f1482d0b7">
+      <title id="_009418ae-ec9a-7e13-5055-1ea029d78298">Terms, definitions, symbols and abbreviated terms</title>
+      <fmt-title depth="1" id="_d9ced4b2-9f90-08f3-cb73-2751ca41564f">
         <span class="fmt-caption-label">
           <semx element="autonum" source="H">2</semx>
           <span class="fmt-clause-delim">.</span>
@@ -124,15 +124,15 @@ RSpec.describe IsoDoc::M3AAWG do
         <span class="fmt-caption-delim">
           <tab/>
         </span>
-        <semx element="title" source="_2cefb601-c5e5-95f3-e9da-78b13fdc9222">Terms, definitions, symbols and abbreviated terms</semx>
+        <semx element="title" source="_009418ae-ec9a-7e13-5055-1ea029d78298">Terms, definitions, symbols and abbreviated terms</semx>
       </fmt-title>
       <fmt-xref-label>
         <span class="fmt-element-name">Clause</span>
         <semx element="autonum" source="H">2</semx>
       </fmt-xref-label>
       <terms id="I" obligation="normative" semx-id="I">
-        <title id="_d744df6d-c6f6-1bfd-9188-97d4abf7f60b">Normal Terms</title>
-        <fmt-title depth="2" id="_c77efcd3-8740-de4e-0c22-ae5ac2bea197">
+        <title id="_048c2108-478a-2ff1-5af5-ea4056ced7ce">Normal Terms</title>
+        <fmt-title depth="2" id="_8565abe6-5b6a-f2db-9845-504b4ae48f83">
           <span class="fmt-caption-label">
             <semx element="autonum" source="H">2</semx>
             <span class="fmt-autonum-delim">.</span>
@@ -142,7 +142,7 @@ RSpec.describe IsoDoc::M3AAWG do
           <span class="fmt-caption-delim">
             <tab/>
           </span>
-          <semx element="title" source="_d744df6d-c6f6-1bfd-9188-97d4abf7f60b">Normal Terms</semx>
+          <semx element="title" source="_048c2108-478a-2ff1-5af5-ea4056ced7ce">Normal Terms</semx>
         </fmt-title>
         <fmt-xref-label>
           <span class="fmt-element-name">Clause</span>
@@ -151,7 +151,7 @@ RSpec.describe IsoDoc::M3AAWG do
           <semx element="autonum" source="I">1</semx>
         </fmt-xref-label>
         <term id="J" semx-id="J">
-          <fmt-name id="_0d2c995e-09b0-0126-8428-8918e413da67">
+          <fmt-name id="_0db0c0b3-5d67-2718-dc39-6ef910d708e8">
             <span class="fmt-caption-label">
               <semx element="autonum" source="H">2</semx>
               <span class="fmt-autonum-delim">.</span>
@@ -169,12 +169,12 @@ RSpec.describe IsoDoc::M3AAWG do
             <span class="fmt-autonum-delim">.</span>
             <semx element="autonum" source="J">1</semx>
           </fmt-xref-label>
-          <preferred id="_137dfbb4-f18d-fd6f-4756-6c8dd65ba4cb">Term2</preferred>
+          <preferred id="_50785c40-1ec0-5e55-52c3-f0cc2062dc16">Term2</preferred>
         </term>
       </terms>
       <definitions id="K" semx-id="K">
-        <title id="_7ec652b1-0267-340d-8110-b50812f8c182">Symbols</title>
-        <fmt-title depth="2" id="_ceb6d62d-8c92-9dff-08fa-6791e03e4e1f">
+        <title id="_6b4111d2-ab09-55d2-8754-4e1b4404737a">Symbols</title>
+        <fmt-title depth="2" id="_bad7cafc-eb90-0922-3147-df41a69df2a2">
           <span class="fmt-caption-label">
             <semx element="autonum" source="H">2</semx>
             <span class="fmt-autonum-delim">.</span>
@@ -184,7 +184,7 @@ RSpec.describe IsoDoc::M3AAWG do
           <span class="fmt-caption-delim">
             <tab/>
           </span>
-          <semx element="title" source="_7ec652b1-0267-340d-8110-b50812f8c182">Symbols</semx>
+          <semx element="title" source="_6b4111d2-ab09-55d2-8754-4e1b4404737a">Symbols</semx>
         </fmt-title>
         <fmt-xref-label>
           <span class="fmt-element-name">Clause</span>
@@ -199,8 +199,8 @@ RSpec.describe IsoDoc::M3AAWG do
       </definitions>
     </clause>
     <definitions id="L" semx-id="L" displayorder="6">
-      <title id="_c9d323f1-975d-b3bd-14c5-5993ce00d69b">Symbols</title>
-      <fmt-title depth="1" id="_e1764959-b7f7-3cbf-2963-651f4c35adde">
+      <title id="_9abb217b-3005-8753-e742-09abe7719731">Symbols</title>
+      <fmt-title depth="1" id="_7b1b7edb-f7be-d8f6-4443-12077ffdbe85">
         <span class="fmt-caption-label">
           <semx element="autonum" source="L">3</semx>
           <span class="fmt-clause-delim">.</span>
@@ -208,7 +208,7 @@ RSpec.describe IsoDoc::M3AAWG do
         <span class="fmt-caption-delim">
           <tab/>
         </span>
-        <semx element="title" source="_c9d323f1-975d-b3bd-14c5-5993ce00d69b">Symbols</semx>
+        <semx element="title" source="_9abb217b-3005-8753-e742-09abe7719731">Symbols</semx>
       </fmt-title>
       <fmt-xref-label>
         <span class="fmt-element-name">Clause</span>
@@ -220,8 +220,8 @@ RSpec.describe IsoDoc::M3AAWG do
       </dl>
     </definitions>
     <clause id="M" inline-header="false" obligation="normative" semx-id="M" displayorder="8">
-      <title id="_08104549-dc2f-950f-d21b-dddb4d565a62">Clause 4</title>
-      <fmt-title depth="1" id="_fe1d5987-c15c-0bc3-467b-1ed36e1ef749">
+      <title id="_f2e047fe-de47-6287-d697-4adb1c6d2aa1">Clause 4</title>
+      <fmt-title depth="1" id="_f625b091-aef6-1487-2ec7-0b228d159322">
         <span class="fmt-caption-label">
           <semx element="autonum" source="M">5</semx>
           <span class="fmt-clause-delim">.</span>
@@ -229,15 +229,15 @@ RSpec.describe IsoDoc::M3AAWG do
         <span class="fmt-caption-delim">
           <tab/>
         </span>
-        <semx element="title" source="_08104549-dc2f-950f-d21b-dddb4d565a62">Clause 4</semx>
+        <semx element="title" source="_f2e047fe-de47-6287-d697-4adb1c6d2aa1">Clause 4</semx>
       </fmt-title>
       <fmt-xref-label>
         <span class="fmt-element-name">Clause</span>
         <semx element="autonum" source="M">5</semx>
       </fmt-xref-label>
       <clause id="N" inline-header="false" obligation="normative" semx-id="N">
-        <title id="_e8ef36f5-ae17-6da3-fe3b-5167c38129f7">Introduction</title>
-        <fmt-title depth="2" id="_2b2f2fc4-9472-733d-4145-7fde40d72a81">
+        <title id="_f46affaa-df4e-d934-f033-d27b7036d6ad">Introduction</title>
+        <fmt-title depth="2" id="_00964739-507a-943d-e216-e0267c137255">
           <span class="fmt-caption-label">
             <semx element="autonum" source="M">5</semx>
             <span class="fmt-autonum-delim">.</span>
@@ -247,7 +247,7 @@ RSpec.describe IsoDoc::M3AAWG do
           <span class="fmt-caption-delim">
             <tab/>
           </span>
-          <semx element="title" source="_e8ef36f5-ae17-6da3-fe3b-5167c38129f7">Introduction</semx>
+          <semx element="title" source="_f46affaa-df4e-d934-f033-d27b7036d6ad">Introduction</semx>
         </fmt-title>
         <fmt-xref-label>
           <span class="fmt-element-name">Clause</span>
@@ -257,8 +257,8 @@ RSpec.describe IsoDoc::M3AAWG do
         </fmt-xref-label>
       </clause>
       <clause id="O" inline-header="false" obligation="normative" semx-id="O">
-        <title id="_7456052c-1b28-fa3e-1c77-850c6cc9f35f">Clause 4.2</title>
-        <fmt-title depth="2" id="_fcce538d-71be-7936-75a1-02b8861a1669">
+        <title id="_eb48928e-ff3e-0034-53e5-0f80bb25d519">Clause 4.2</title>
+        <fmt-title depth="2" id="_09e742b5-fb97-da89-ef40-38687199297b">
           <span class="fmt-caption-label">
             <semx element="autonum" source="M">5</semx>
             <span class="fmt-autonum-delim">.</span>
@@ -268,7 +268,7 @@ RSpec.describe IsoDoc::M3AAWG do
           <span class="fmt-caption-delim">
             <tab/>
           </span>
-          <semx element="title" source="_7456052c-1b28-fa3e-1c77-850c6cc9f35f">Clause 4.2</semx>
+          <semx element="title" source="_eb48928e-ff3e-0034-53e5-0f80bb25d519">Clause 4.2</semx>
         </fmt-title>
         <fmt-xref-label>
           <span class="fmt-element-name">Clause</span>
@@ -279,8 +279,8 @@ RSpec.describe IsoDoc::M3AAWG do
       </clause>
     </clause>
     <references id="R" obligation="informative" normative="true" semx-id="R" displayorder="4">
-      <title id="_29bceec2-75bb-7bc8-7ab6-99c994a5f6f5">Normative References</title>
-      <fmt-title depth="1" id="_ced1701c-7ce4-a42e-0b2a-0e5faed5dc69">
+      <title id="_e02310c1-3195-b3b6-25d8-5391d96ac277">Normative References</title>
+      <fmt-title depth="1" id="_c925d0ef-b63f-c8e5-e142-65187376b7e2">
         <span class="fmt-caption-label">
           <semx element="autonum" source="R">1</semx>
           <span class="fmt-clause-delim">.</span>
@@ -288,7 +288,7 @@ RSpec.describe IsoDoc::M3AAWG do
         <span class="fmt-caption-delim">
           <tab/>
         </span>
-        <semx element="title" source="_29bceec2-75bb-7bc8-7ab6-99c994a5f6f5">Normative References</semx>
+        <semx element="title" source="_e02310c1-3195-b3b6-25d8-5391d96ac277">Normative References</semx>
       </fmt-title>
       <fmt-xref-label>
         <span class="fmt-element-name">Clause</span>
@@ -297,8 +297,8 @@ RSpec.describe IsoDoc::M3AAWG do
     </references>
   </sections>
   <annex id="P" inline-header="false" obligation="normative" semx-id="P" autonum="A" displayorder="9">
-    <title id="_3b5d8f55-29e9-88f2-ccd3-e8c15b128dd5">Annex</title>
-    <fmt-title id="_6af1383f-9c9a-2437-3fd0-9f8cd9f00716">
+    <title id="_55b5f4fa-f0ee-ea2f-6e71-2cc594825f93">Annex</title>
+    <fmt-title id="_4ea443df-388a-edc6-bd1f-9cb8bb78adf4">
       <strong>
         <span class="fmt-caption-label">
           <span class="fmt-element-name">Appendix</span>
@@ -310,7 +310,7 @@ RSpec.describe IsoDoc::M3AAWG do
       <span class="fmt-caption-delim">
         <br/>
       </span>
-      <semx element="title" source="_3b5d8f55-29e9-88f2-ccd3-e8c15b128dd5">
+      <semx element="title" source="_55b5f4fa-f0ee-ea2f-6e71-2cc594825f93">
         <strong>Annex</strong>
       </semx>
     </fmt-title>
@@ -326,11 +326,11 @@ RSpec.describe IsoDoc::M3AAWG do
       <span class="fmt-caption-delim">
         <tab/>
       </span>
-      <semx element="title" source="_3b5d8f55-29e9-88f2-ccd3-e8c15b128dd5">Annex</semx>
+      <semx element="title" source="_55b5f4fa-f0ee-ea2f-6e71-2cc594825f93">Annex</semx>
     </variant-title>
     <clause id="Q" inline-header="false" obligation="normative" semx-id="Q" autonum="A.1">
-      <title id="_82bd75ff-a1d9-11ab-2dd1-35a0a48a8604">Annex A.1</title>
-      <fmt-title depth="2" id="_85a391ea-7f60-6f66-896b-4d8c721a3ad2">
+      <title id="_ed19044a-1a0a-51dd-7a8f-57778684c478">Annex A.1</title>
+      <fmt-title depth="2" id="_78414cb6-8102-fa44-fc1e-bd8e248de129">
         <span class="fmt-caption-label">
           <semx element="autonum" source="P">A</semx>
           <span class="fmt-autonum-delim">.</span>
@@ -340,7 +340,7 @@ RSpec.describe IsoDoc::M3AAWG do
         <span class="fmt-caption-delim">
           <tab/>
         </span>
-        <semx element="title" source="_82bd75ff-a1d9-11ab-2dd1-35a0a48a8604">Annex A.1</semx>
+        <semx element="title" source="_ed19044a-1a0a-51dd-7a8f-57778684c478">Annex A.1</semx>
       </fmt-title>
       <fmt-xref-label>
         <span class="fmt-element-name">Appendix</span>
@@ -349,8 +349,8 @@ RSpec.describe IsoDoc::M3AAWG do
         <semx element="autonum" source="Q">1</semx>
       </fmt-xref-label>
       <clause id="Q1" inline-header="false" obligation="normative" semx-id="Q1" autonum="A.1.1">
-        <title id="_65fc6fe1-4280-7c60-ec3e-c018c9648948">Annex A.1a</title>
-        <fmt-title depth="3" id="_af591fca-f87d-9e4b-1831-bf328e873b02">
+        <title id="_a8678da0-9adc-7e33-7b47-3f9984aabaf4">Annex A.1a</title>
+        <fmt-title depth="3" id="_ef6f7bf1-92d8-4a94-9a14-9caed3ae4b6a">
           <span class="fmt-caption-label">
             <semx element="autonum" source="P">A</semx>
             <span class="fmt-autonum-delim">.</span>
@@ -362,7 +362,7 @@ RSpec.describe IsoDoc::M3AAWG do
           <span class="fmt-caption-delim">
             <tab/>
           </span>
-          <semx element="title" source="_65fc6fe1-4280-7c60-ec3e-c018c9648948">Annex A.1a</semx>
+          <semx element="title" source="_a8678da0-9adc-7e33-7b47-3f9984aabaf4">Annex A.1a</semx>
         </fmt-title>
         <fmt-xref-label>
           <span class="fmt-element-name">Appendix</span>
@@ -377,14 +377,14 @@ RSpec.describe IsoDoc::M3AAWG do
   </annex>
   <bibliography>
     <clause id="S" obligation="informative" semx-id="S" displayorder="10">
-      <title id="_a4a5211b-2b76-1f2a-1828-5371874e68d6">Bibliography</title>
-      <fmt-title depth="1" id="_ea0427c6-ff2b-92ef-8e49-9dd74e16d270">
-        <semx element="title" source="_a4a5211b-2b76-1f2a-1828-5371874e68d6">Bibliography</semx>
+      <title id="_e3976983-2a08-11ad-46ad-35ba3a233d5f">Bibliography</title>
+      <fmt-title depth="1" id="_c7abe80c-fba1-5041-efd9-a16464313117">
+        <semx element="title" source="_e3976983-2a08-11ad-46ad-35ba3a233d5f">Bibliography</semx>
       </fmt-title>
       <references id="T" obligation="informative" normative="false" semx-id="T">
-        <title id="_ea5fe8e1-a766-30f7-ee10-3601e79d3080">Bibliography Subsection</title>
-        <fmt-title depth="2" id="_4dd8640f-ed80-b4a6-ca94-3e5d5e99bf70">
-          <semx element="title" source="_ea5fe8e1-a766-30f7-ee10-3601e79d3080">Bibliography Subsection</semx>
+        <title id="_74c9a48d-cc6a-5c21-08a7-70e3d7cec04a">Bibliography Subsection</title>
+        <fmt-title depth="2" id="_6742c3a5-d96b-1add-a31e-2f83759ba753">
+          <semx element="title" source="_74c9a48d-cc6a-5c21-08a7-70e3d7cec04a">Bibliography Subsection</semx>
         </fmt-title>
       </references>
     </clause>
