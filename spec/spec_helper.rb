@@ -4,7 +4,6 @@ SimpleCov.start do
 end
 
 require "bundler/setup"
-require "nokogiri"
 require "asciidoctor"
 require "metanorma-m3aawg"
 require "metanorma/m3aawg"
