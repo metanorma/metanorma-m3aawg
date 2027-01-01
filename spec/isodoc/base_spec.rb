@@ -391,10 +391,21 @@ RSpec.describe IsoDoc::M3AAWG do
   </bibliography>
 </m3aawg-standard>
     OUTPUT
-    expect(xmlpp(IsoDoc::M3AAWG::PresentationXMLConvert.new(presxml_options)
+    actual = IsoDoc::M3AAWG::PresentationXMLConvert.new(presxml_options)
       .convert("test", input, true)
       .gsub(%r{^.*<body}m, "<body")
-      .gsub(%r{</body>.*}m, "</body>")))
-      .to be_equivalent_to xmlpp(output)
+      .gsub(%r{</body>.*}m, "</body>")
+    expect(normalize_generated_ids(xmlpp(actual)))
+      .to be_equivalent_to normalize_generated_ids(xmlpp(output))
+  end
+
+  # Keep IDs distinct so semx sources must reference the right title.
+  def normalize_generated_ids(xml)
+    ids = {}
+    xml.gsub(/ (id|source)="(_\h{8}-\h{4}-\h{4}-\h{4}-\h{12})"/) do
+      attribute, guid = Regexp.last_match.captures
+      ids[guid] ||= "_generated_#{ids.size}"
+      %( #{attribute}="#{ids[guid]}")
+    end
   end
 end

@@ -9,37 +9,38 @@ RSpec.describe Metanorma::M3AAWG do
   end
 
   context "when xref_error.adoc compilation" do
+    let(:report) { "spec/assets/xref_error.diagnostics.json" }
+
     around do |example|
-      FileUtils.rm_f "spec/assets/xref_error.diagnostics.json"
+      FileUtils.rm_f report
       FileUtils.rm_f "xref_error.xml.abort"
       example.run
+    ensure
+      FileUtils.rm_f "xref_error.xml.abort"
       Dir["spec/assets/xref_error*"].each do |file|
         next if file.match?(/adoc$/)
 
         FileUtils.rm_f(file)
       end
-      FileUtils.rm_f "xref_error.xml.abort"
     end
 
-    it "generates error file" do
+    it "reports the unresolved reference and fails the build" do
       mock_pdf
-      status = nil
+      expect(File).not_to exist(report)
       expect do
-        begin
-          Metanorma::Compile
-            .new
-            .compile("spec/assets/xref_error.adoc", type: "m3aawg",
-                     install_fonts: false)
-        rescue SystemExit => e
-          # The unresolved xref is a validation error, and the compile gate
-          # aborts after writing the error report.
-          status = e.status
-        end
-      end.to(change { File.exist?("spec/assets/xref_error.diagnostics.json") }
-              .from(false).to(true))
-      expect(status).to eq 1
-      expect(File.read("spec/assets/xref_error.diagnostics.json"))
-        .to include("Unresolved cross-reference target(s): a")
+        Metanorma::Compile.new.compile("spec/assets/xref_error.adoc",
+                                       type: "m3aawg", install_fonts: false)
+      end.to raise_error(SystemExit) { |error| expect(error.status).to eq(1) }
+
+      expect(File).to exist(report)
+      diagnostics = JSON.parse(File.read(report)).fetch("diagnostics")
+      expect(diagnostics).to include(
+        a_hash_including(
+          "rule_id" => "STANDOC_75",
+          "policy" => "error",
+          "message" => "Unresolved cross-reference target(s): a",
+        ),
+      )
     end
   end
 
