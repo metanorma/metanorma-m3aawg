@@ -15,7 +15,7 @@ RSpec.describe Metanorma::M3AAWG do
 <metanorma xmlns="https://www.metanorma.org/ns/standoc" type="semantic" version="#{Metanorma::M3AAWG::VERSION}" flavor="m3aawg">
   <bibdata type="standard">
     <title language="en" type="main">Document title</title>
-    <docidentifier primary="true" type="M3AAWG">:2026</docidentifier>
+    <docidentifier primary="true" type="M3AAWG">:#{Date.today.year}</docidentifier>
     <contributor>
       <role type="author"/>
       <organization>
@@ -36,7 +36,7 @@ RSpec.describe Metanorma::M3AAWG do
       <stage>published</stage>
     </status>
     <copyright>
-      <from>2026</from>
+      <from>#{Date.today.year}</from>
       <owner>
         <organization>
           <name>Messaging Malware and Mobile Anti-Abuse Working Group</name>
@@ -63,7 +63,7 @@ RSpec.describe Metanorma::M3AAWG do
   <boilerplate>
     <copyright-statement>
       <clause>
-        <p id="_">© 2026 Messaging, Malware and Mobile Anti-Abuse Working Group</p>
+        <p id="_">© #{Date.today.year} Messaging, Malware and Mobile Anti-Abuse Working Group</p>
       </clause>
     </copyright-statement>
     <legal-statement>
@@ -101,7 +101,7 @@ RSpec.describe Metanorma::M3AAWG do
 <metanorma xmlns="https://www.metanorma.org/ns/standoc" type="semantic" version="#{Metanorma::M3AAWG::VERSION}" flavor="m3aawg">
   <bibdata type="standard">
     <title language="en" type="main">Document title</title>
-    <docidentifier primary="true" type="M3AAWG">:2026</docidentifier>
+    <docidentifier primary="true" type="M3AAWG">:#{Date.today.year}</docidentifier>
     <contributor>
       <role type="author"/>
       <organization>
@@ -122,7 +122,7 @@ RSpec.describe Metanorma::M3AAWG do
       <stage>published</stage>
     </status>
     <copyright>
-      <from>2026</from>
+      <from>#{Date.today.year}</from>
       <owner>
         <organization>
           <name>Messaging Malware and Mobile Anti-Abuse Working Group</name>
@@ -149,7 +149,7 @@ RSpec.describe Metanorma::M3AAWG do
   <boilerplate>
     <copyright-statement>
       <clause>
-        <p id="_">© 2026 Messaging, Malware and Mobile Anti-Abuse Working Group</p>
+        <p id="_">© #{Date.today.year} Messaging, Malware and Mobile Anti-Abuse Working Group</p>
       </clause>
     </copyright-statement>
     <legal-statement>
@@ -318,7 +318,7 @@ RSpec.describe Metanorma::M3AAWG do
 <metanorma xmlns="https://www.metanorma.org/ns/standoc" type="semantic" version="#{Metanorma::M3AAWG::VERSION}" flavor="m3aawg">
   <bibdata type="standard">
     <title language="en" type="main">Main Title</title>
-    <docidentifier primary="true" type="M3AAWG">1000(cd):2026</docidentifier>
+    <docidentifier primary="true" type="M3AAWG">1000(cd):#{Date.today.year}</docidentifier>
     <docnumber>1000</docnumber>
     <date type="updated">
       <on>2000-01-01</on>
@@ -346,7 +346,7 @@ RSpec.describe Metanorma::M3AAWG do
       <iteration>3</iteration>
     </status>
     <copyright>
-      <from>2026</from>
+      <from>#{Date.today.year}</from>
       <owner>
         <organization>
           <name>Messaging Malware and Mobile Anti-Abuse Working Group</name>
@@ -373,7 +373,7 @@ RSpec.describe Metanorma::M3AAWG do
   <boilerplate>
     <copyright-statement>
       <clause>
-        <p id="_">© 2026 Messaging, Malware and Mobile Anti-Abuse Working Group</p>
+        <p id="_">© #{Date.today.year} Messaging, Malware and Mobile Anti-Abuse Working Group</p>
       </clause>
     </copyright-statement>
     <license-statement>
@@ -421,7 +421,7 @@ RSpec.describe Metanorma::M3AAWG do
 <metanorma xmlns="https://www.metanorma.org/ns/standoc" type="semantic" version="#{Metanorma::M3AAWG::VERSION}" flavor="m3aawg">
   <bibdata type="standard">
     <title language="en" type="main">Main Title</title>
-    <docidentifier primary="true" type="M3AAWG">1000(d):2026</docidentifier>
+    <docidentifier primary="true" type="M3AAWG">1000(d):#{Date.today.year}</docidentifier>
     <docnumber>1000</docnumber>
     <date type="updated">
       <on>2000-01-01</on>
@@ -449,7 +449,7 @@ RSpec.describe Metanorma::M3AAWG do
       <iteration>3</iteration>
     </status>
     <copyright>
-      <from>2026</from>
+      <from>#{Date.today.year}</from>
       <owner>
         <organization>
           <name>Messaging Malware and Mobile Anti-Abuse Working Group</name>
@@ -476,7 +476,7 @@ RSpec.describe Metanorma::M3AAWG do
   <boilerplate>
     <copyright-statement>
       <clause>
-        <p id="_">© 2026 Messaging, Malware and Mobile Anti-Abuse Working Group</p>
+        <p id="_">© #{Date.today.year} Messaging, Malware and Mobile Anti-Abuse Working Group</p>
       </clause>
     </copyright-statement>
     <license-statement>
@@ -618,7 +618,7 @@ RSpec.describe Metanorma::M3AAWG do
 <metanorma xmlns="https://www.metanorma.org/ns/standoc" type="semantic" version="#{Metanorma::M3AAWG::VERSION}" flavor="m3aawg">
   <bibdata type="standard">
     <title language="en" type="main">Document title</title>
-    <docidentifier primary="true" type="M3AAWG">:2026</docidentifier>
+    <docidentifier primary="true" type="M3AAWG">:#{Date.today.year}</docidentifier>
     <contributor>
       <role type="author"/>
       <organization>
@@ -639,7 +639,7 @@ RSpec.describe Metanorma::M3AAWG do
       <stage>published</stage>
     </status>
     <copyright>
-      <from>2026</from>
+      <from>#{Date.today.year}</from>
       <owner>
         <organization>
           <name>Messaging Malware and Mobile Anti-Abuse Working Group</name>
@@ -666,7 +666,7 @@ RSpec.describe Metanorma::M3AAWG do
   <boilerplate>
     <copyright-statement>
       <clause>
-        <p id="_">© 2026 Messaging, Malware and Mobile Anti-Abuse Working Group</p>
+        <p id="_">© #{Date.today.year} Messaging, Malware and Mobile Anti-Abuse Working Group</p>
       </clause>
     </copyright-statement>
     <legal-statement>
