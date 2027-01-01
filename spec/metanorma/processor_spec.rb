@@ -74,7 +74,7 @@ RSpec.describe Metanorma::M3AAWG::Processor do
 <metanorma xmlns="https://www.metanorma.org/ns/standoc" type="semantic" version="#{Metanorma::M3AAWG::VERSION}" flavor="m3aawg">
   <bibdata type="standard">
     <title language="en" type="main">Document title</title>
-    <docidentifier primary="true" type="M3AAWG">:2026</docidentifier>
+    <docidentifier primary="true" type="M3AAWG">:#{Date.today.year}</docidentifier>
     <contributor>
       <role type="author"/>
       <organization>
@@ -95,7 +95,7 @@ RSpec.describe Metanorma::M3AAWG::Processor do
       <stage>published</stage>
     </status>
     <copyright>
-      <from>2026</from>
+      <from>#{Date.today.year}</from>
       <owner>
         <organization>
           <name>Messaging Malware and Mobile Anti-Abuse Working Group</name>
@@ -122,7 +122,7 @@ RSpec.describe Metanorma::M3AAWG::Processor do
   <boilerplate>
     <copyright-statement>
       <clause>
-        <p id="_">© 2026 Messaging, Malware and Mobile Anti-Abuse Working Group</p>
+        <p id="_">© #{Date.today.year} Messaging, Malware and Mobile Anti-Abuse Working Group</p>
       </clause>
     </copyright-statement>
     <legal-statement>
