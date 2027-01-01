@@ -23,14 +23,6 @@ module Metanorma
           Metanorma::Html::Theme.from_theme_dir(THEME_DIR)
         end
 
-        def cover_dates_html(bibdata)
-          edition = bibdata.edition.first&.content.to_s.strip
-          return super if edition.empty?
-
-          version = "Version #{escape_html(edition)}"
-          %(<div class="coverpage-edition">#{version}</div>#{super})
-        end
-
         # Before metanorma#2161 the cover uses extracted text directly.
         # The same reader also handles labels and document types.
         unless method_defined?(:cover_date_display)
